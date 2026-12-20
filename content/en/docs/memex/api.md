@@ -16,23 +16,11 @@ GET /api/stats           # Database statistics
 
 ---
 
-## Projects
-
-```bash
-GET /api/projects                    # List all projects
-GET /api/projects/{id}               # Get project details
-GET /api/projects/{id}/sessions      # Get project sessions
-```
-
----
-
 ## Sessions
 
 ```bash
 GET /api/sessions                    # List sessions
-GET /api/sessions/search?idPrefix=   # Search by ID prefix
-GET /api/sessions/{id}               # Get session details
-GET /api/sessions/{id}/messages      # Get session messages
+GET /api/sessions/{id}/read          # Read a session (same as MCP get_session)
 ```
 
 **Query parameters for `/api/sessions`:**
@@ -42,13 +30,7 @@ GET /api/sessions/{id}/messages      # Get session messages
 | `projectId` | - | Filter by project |
 | `limit` | 50 | Max results |
 
-**Query parameters for `/api/sessions/{id}/messages`:**
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `limit` | 50 | Max messages |
-| `offset` | 0 | Skip first N |
-| `order` | asc | `asc` or `desc` |
+`/api/sessions/{id}/read` takes the same query parameters as the MCP [`get_session`](/docs/memex/mcp#get_session) tool and returns the same JSON.
 
 ---
 
@@ -56,7 +38,6 @@ GET /api/sessions/{id}/messages      # Get session messages
 
 ```bash
 GET /api/search?q=keyword            # Full-text search (FTS5)
-GET /api/search/semantic?q=keyword   # Semantic search
 GET /api/search/hybrid?q=keyword     # Hybrid search
 GET /api/search/semantic/status      # Check semantic search status
 ```
@@ -68,29 +49,20 @@ GET /api/search/semantic/status      # Check semantic search status
 | `q` | required | Search query |
 | `limit` | 20 | Max results |
 | `projectId` | - | Filter by project |
-| `mode` | - | `fts`, `vector`, `hybrid` |
-| `startDate` | - | Filter start date |
-| `endDate` | - | Filter end date |
+| `mode` | - | `fts`, `vector`, `hybrid` (hybrid only) |
+| `startDate` | - | Filter start date (hybrid only) |
+| `endDate` | - | Filter end date (hybrid only) |
 
 ---
 
 ## RAG Q&A
 
 ```bash
-GET /api/ask?q=question              # Quick Q&A
-POST /api/ask                        # Q&A with options
+GET /api/ask?q=question              # Q&A
 GET /api/ask/status                  # Check AI Q&A status
 ```
 
-**POST body:**
-```json
-{
-  "question": "How did I implement login?",
-  "contextWindow": 3,
-  "maxSources": 5,
-  "projectId": 1
-}
-```
+**Query parameters for `/api/ask`:** `q` (required), `contextWindow`, `maxSources`, `projectId`.
 
 ---
 

@@ -16,23 +16,11 @@ GET /api/stats           # 数据库统计信息
 
 ---
 
-## 项目
-
-```bash
-GET /api/projects                    # 列出所有项目
-GET /api/projects/{id}               # 获取项目详情
-GET /api/projects/{id}/sessions      # 获取项目会话
-```
-
----
-
 ## 会话
 
 ```bash
 GET /api/sessions                    # 列出会话
-GET /api/sessions/search?idPrefix=   # 按 ID 前缀搜索
-GET /api/sessions/{id}               # 获取会话详情
-GET /api/sessions/{id}/messages      # 获取会话消息
+GET /api/sessions/{id}/read          # 读一个会话（同 MCP get_session）
 ```
 
 **`/api/sessions` 的查询参数：**
@@ -42,13 +30,7 @@ GET /api/sessions/{id}/messages      # 获取会话消息
 | `projectId` | - | 按项目筛选 |
 | `limit` | 50 | 最大结果数 |
 
-**`/api/sessions/{id}/messages` 的查询参数：**
-
-| 参数 | 默认值 | 描述 |
-|-----------|---------|-------------|
-| `limit` | 50 | 最大消息数 |
-| `offset` | 0 | 跳过前 N 条 |
-| `order` | asc | `asc` 或 `desc` |
+`/api/sessions/{id}/read` 的查询参数与 MCP [`get_session`](/docs/memex/mcp#get_session) 工具相同，返回同样的 JSON。
 
 ---
 
@@ -56,7 +38,6 @@ GET /api/sessions/{id}/messages      # 获取会话消息
 
 ```bash
 GET /api/search?q=keyword            # 全文搜索 (FTS5)
-GET /api/search/semantic?q=keyword   # 语义搜索
 GET /api/search/hybrid?q=keyword     # 混合搜索
 GET /api/search/semantic/status      # 检查语义搜索状态
 ```
@@ -68,29 +49,20 @@ GET /api/search/semantic/status      # 检查语义搜索状态
 | `q` | 必需 | 搜索查询 |
 | `limit` | 20 | 最大结果数 |
 | `projectId` | - | 按项目筛选 |
-| `mode` | - | `fts`、`vector`、`hybrid` |
-| `startDate` | - | 筛选开始日期 |
-| `endDate` | - | 筛选结束日期 |
+| `mode` | - | `fts`、`vector`、`hybrid`（仅混合搜索）|
+| `startDate` | - | 筛选开始日期（仅混合搜索）|
+| `endDate` | - | 筛选结束日期（仅混合搜索）|
 
 ---
 
 ## RAG 问答
 
 ```bash
-GET /api/ask?q=question              # 快速问答
-POST /api/ask                        # 带选项的问答
+GET /api/ask?q=question              # 问答
 GET /api/ask/status                  # 检查 AI 问答状态
 ```
 
-**POST 请求体：**
-```json
-{
-  "question": "我是如何实现登录的？",
-  "contextWindow": 3,
-  "maxSources": 5,
-  "projectId": 1
-}
-```
+**`/api/ask` 的查询参数：** `q`（必需）、`contextWindow`、`maxSources`、`projectId`。
 
 ---
 

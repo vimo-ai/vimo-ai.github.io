@@ -58,17 +58,9 @@ L3 依赖于 L2。要获取会话摘要，必须启用 `l2_talk_summary` 和 `l3
 
 ## 如何搜索
 
-MCP [`search_history`](/docs/memex/mcp#search_history) 使用 `level` 参数选择要搜索的内容：
+MCP [`search_history`](/docs/memex/mcp#search_history) 只搜原始消息（L0），不搜摘要层。仍传 `level: "sessions"` 或 `level: "talks"` 的旧调用也按原始消息搜，并在响应里附带提示。
 
-| 值 | 搜索 | 最适合 |
-|-------|----------|----------|
-| `sessions`（默认）| L3 摘要 | 快速概览，查找相关会话 |
-| `talks` | L2 摘要 | 实现细节，特定解决方案 |
-| `raw` | L0 消息 | 确切措辞，精确回忆 |
-
-**回退：** 如果当前级别没有结果，自动尝试下一个：`sessions` → `talks` → `raw`。
-
-**为什么 MCP 中没有 L1？** L1（工具级观察）可用于 [上下文注入](/docs/memex/advanced/hooks)，但不在 MCP 搜索中暴露——它对自动上下文检索比手动搜索更有用。
+L1（工具级观察）可用于 [上下文注入](/docs/memex/advanced/hooks)。
 
 ---
 

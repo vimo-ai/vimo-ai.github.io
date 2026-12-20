@@ -7,7 +7,7 @@ navigation:
 
 ## Memex Full
 
-Full server with MCP integration, Web UI, semantic search, and RAG.
+Full server with MCP integration, HTTP API, semantic search, and RAG.
 
 ### Homebrew (macOS / Linux)
 

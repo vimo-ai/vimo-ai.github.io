@@ -33,15 +33,7 @@ Where `k=60` balances precision vs recall. Results from both engines are merged 
 
 ## Search Levels
 
-What gets searched depends on the `level` parameter. See [Compact](/docs/memex/how-it-works/compact#how-to-search) for details.
-
-| Level | Searches | Best for |
-|-------|----------|----------|
-| `sessions` | L3 summaries | Finding relevant sessions |
-| `talks` | L2 summaries | Specific solutions |
-| `raw` | L0 messages | Exact wording |
-
-**Fallback:** If no results at current level, automatically tries the next level down.
+MCP `search_history` searches the original messages (L0). See [Compact](/docs/memex/how-it-works/compact#how-to-search) for details.
 
 ---
 

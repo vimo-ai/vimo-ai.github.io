@@ -33,15 +33,7 @@ score = Σ 1/(k + rank)
 
 ## 搜索级别
 
-搜索的内容取决于 `level` 参数。详见 [Compact](/docs/memex/how-it-works/compact#how-to-search)。
-
-| 级别 | 搜索 | 最适合 |
-|-------|----------|----------|
-| `sessions` | L3 摘要 | 查找相关会话 |
-| `talks` | L2 摘要 | 特定解决方案 |
-| `raw` | L0 消息 | 确切措辞 |
-
-**回退：** 如果当前级别没有结果，自动尝试下一级别。
+MCP `search_history` 搜原始消息（L0）。详见 [Compact](/docs/memex/how-it-works/compact#how-to-search)。
 
 ---
 

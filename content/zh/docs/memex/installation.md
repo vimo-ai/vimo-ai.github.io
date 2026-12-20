@@ -7,7 +7,7 @@ navigation:
 
 ## Memex 完整版
 
-完整服务器，包含 MCP 集成、Web UI、语义搜索和 RAG。
+完整服务器，包含 MCP 集成、HTTP API、语义搜索和 RAG。
 
 ### Homebrew (macOS / Linux)
 

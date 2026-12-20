@@ -58,17 +58,9 @@ L3 depends on L2. To get session summaries, both `l2_talk_summary` and `l3_sessi
 
 ## How to Search
 
-MCP [`search_history`](/docs/memex/mcp#search_history) uses the `level` parameter to choose what to search:
+MCP [`search_history`](/docs/memex/mcp#search_history) searches the original messages (L0) only; the summary levels are not searched. Older calls that still pass `level: "sessions"` or `level: "talks"` get original messages too, with a notice.
 
-| Value | Searches | Best for |
-|-------|----------|----------|
-| `sessions` (default) | L3 summaries | Quick overview, finding relevant sessions |
-| `talks` | L2 summaries | Implementation details, specific solutions |
-| `raw` | L0 messages | Exact wording, precise recall |
-
-**Fallback:** If no results at current level, automatically tries the next: `sessions` → `talks` → `raw`.
-
-**Why no L1 in MCP?** L1 (tool-level observations) is available for [context injection](/docs/memex/advanced/hooks), but not exposed in MCP search — it's more useful for automatic context retrieval than manual search.
+L1 (tool-level observations) is available for [context injection](/docs/memex/advanced/hooks).
 
 ---
 
