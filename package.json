@@ -2,6 +2,22 @@
   "name": "website",
   "type": "module",
   "private": true,
+  "pnpm": {
+    "overrides": {
+      "glob@>=10 <14": "^15.0.9",
+      "minimatch@>=9 <11.0.10": "^11.0.19",
+      "@vercel/nft>@mapbox/node-pre-gyp": "https://codeload.github.com/mapbox/node-pre-gyp/tar.gz/3134dbcf11ad8e0b1cee751694ee45d275544237"
+    }
+  },
+  "overrides": {
+    "glob@>=10 <14": "^15.0.9",
+    "minimatch@>=9 <11.0.10": "^11.0.19",
+    "minimatch@3": "^3.1.5",
+    "minimatch@5": "^5.1.9",
+    "@vercel/nft": {
+      "@mapbox/node-pre-gyp": "https://codeload.github.com/mapbox/node-pre-gyp/tar.gz/3134dbcf11ad8e0b1cee751694ee45d275544237"
+    }
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
